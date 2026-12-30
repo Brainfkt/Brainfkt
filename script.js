@@ -391,7 +391,6 @@ const terminalCommandHotkeys = {
 
 const terminalSectionIds = [
   "experience",
-  "education",
   "skills",
   "projects",
   "certifications",
@@ -400,18 +399,18 @@ const terminalSectionIds = [
 
 const terminalExperienceCatalog = [
   {
-    tableRole: "Data/BI Consultant",
-    role: "Data/BI Consultant",
-    tableCompany: "Lemon Data",
+    role: "Data & BI Consultant",
+    shortCompany: "Lemon Data",
     company: "Lemon Data",
-    tablePeriod: "10/26 -->",
+    start: "2026-10",
+    end: null,
     period: "Oct 2026—Present",
-    status: "CURRENT",
     location: "Strasbourg, France",
     summary: "At Lemon Data, I contribute to the design, development, and modernization of Data & Business Intelligence solutions, from data integration to visualization and reporting.",
     responsibilities: [
       "Design and optimize data models, develop SQL and dbt transformations, and contribute to building scalable and reliable data architectures.",
-      "Develop Business Intelligence solutions and interactive dashboards using tools such as Power BI to transform complex data into actionable insights.",
+      "Develop Business Intelligence solutions and interactive dashboards using tools such as Power BI and Superset to transform complex data into actionable insights.",
+      "Develop AI agents that query data in natural language while respecting each user’s access rights.",
       "Improve data quality and reliability through automated testing, optimized data pipelines, Git version control, and CI/CD practices.",
       "Support the modernization of traditional BI environments through the adoption of Modern Data Stack technologies and Data Warehouse, Data Lake, and Lakehouse architectures.",
       "Collaborate with business stakeholders to understand requirements, translate business needs into technical solutions, and deliver tailored data projects.",
@@ -419,25 +418,31 @@ const terminalExperienceCatalog = [
     ],
     tags: [
       "SQL",
-      "dbt",
+      "DBT",
+      "TRINO",
+      "ICEBERG",
+      "DAGSTER",
+      "SUPERSET",
       "POWER BI",
-      "GIT",
+      "OPENMETADATA",
+      "MCP",
       "CI/CD",
-      "MODERN DATA STACK",
-      "DATA WAREHOUSE",
-      "DATA LAKE",
-      "LAKEHOUSE"
+      "LAKEHOUSE",
+      "MODERN DATA STACK"
     ]
   },
   {
-    tableRole: "Marketing Data Analyst",
     role: "Marketing Analyst / Marketing Data Research Analyst",
-    tableCompany: "Banque Populaire",
+    shortCompany: "BPAURA",
     company: "Banque Populaire Auvergne Rhone Alpes",
-    tablePeriod: "09/24—09/26",
+    start: "2024-09",
+    end: "2026-09",
     period: "Sep 2024—Sep 2026",
-    status: "ENDED",
     location: "Lyon, France",
+    results: [
+      { value: "10", label: "Power BI dashboards", count: 10 },
+      { value: ">1M", label: "customers analyzed", scale: ["1k", "10k", "100k", "1M"] }
+    ],
     summary: "Customer analytics, segmentation and campaign monitoring for marketing, commercial and CRM teams.",
     responsibilities: [
       "Set up, monitor and optimize commercial campaigns in Adobe Campaign.",
@@ -458,14 +463,14 @@ const terminalExperienceCatalog = [
     ]
   },
   {
-    tableRole: "ETI Management Assistant",
     role: "ETI Management Assistant",
-    tableCompany: "DCS Easyware",
+    shortCompany: "DCS",
     company: "DCS EASYWARE",
-    tablePeriod: "11/23—09/24",
+    start: "2023-11",
+    end: "2024-09",
     period: "Nov 2023—Sep 2024",
-    status: "ENDED",
     location: "Lyon, France",
+    results: [{ value: "+50%", label: "BI report usage", isRising: true }],
     summary: "Everwin administration, portfolio reporting and user support for commercial and operational units.",
     responsibilities: [
       "Maintained and improved the reliability of Everwin data used for business and operational tracking.",
@@ -484,14 +489,14 @@ const terminalExperienceCatalog = [
     ]
   },
   {
-    tableRole: "TPE Management Assistant",
     role: "TPE Management Assistant",
-    tableCompany: "My Serigraphy",
+    shortCompany: "MS",
     company: "MY SERIGRAPHY",
-    tablePeriod: "05/22—09/23",
+    start: "2022-05",
+    end: "2023-09",
     period: "May 2022—Sep 2023",
-    status: "ENDED",
     location: "Lyon, France",
+    results: [{ value: "3x", label: "faster invoice processing", ratio: [1, 3] }],
     summary: "CRM, order tracking, sales KPIs and internal process structuring in a fast-growing small business.",
     responsibilities: [
       "Tracked customers, orders, quotes, invoices, unpaid items and sales indicators through the CRM.",
@@ -507,32 +512,47 @@ const terminalExperienceCatalog = [
       "CRM OPERATIONS",
       "PROCESS AUTOMATION"
     ]
+  }
+];
+
+const terminalEducationCatalog = [
+  {
+    shortTitle: "BUT GEA",
+    title: "BUT Business and Administration Management, GEMA track",
+    school: "IUT Lumiere Lyon 2",
+    start: "2021-09",
+    end: "2024-08",
+    period: "2021—2024",
+    location: "Lyon, France",
+    summary: "Organization management, activity steering, financial analysis, entrepreneurship and business process understanding.",
+    tags: ["Management", "Activity steering", "Business processes"]
   },
   {
-    tableRole: "Communication & Web",
-    role: "Communication and Web Projects",
-    tableCompany: "Freelance",
-    company: "My Serigraphy / freelance web design",
-    tablePeriod: "2020—2022",
-    period: "2020—2022",
-    status: "ENDED",
-    location: "Lyon and remote",
-    summary: "Complementary CRM, marketing communication, SEO and website delivery experience.",
-    responsibilities: [
-      "Managed CRM follow-up, weekly marketing KPIs, emailing campaigns and LinkedIn editorial planning.",
-      "Handled prospecting support, SEO audit work and competitive monitoring for My Serigraphy.",
-      "Scoped, designed and delivered a showcase/e-commerce website as a freelance web designer."
-    ],
-    tags: [
-      "CRM",
-      "EMAILING",
-      "SEO",
-      "HTML",
-      "CSS",
-      "MARKETING SUPPORT",
-      "WEB DESIGN"
-    ]
+    shortTitle: "MSc Data",
+    title: "Master of Science Manager in Data Marketing, Bac+5",
+    school: "INSEEC MSc",
+    start: "2024-09",
+    end: "2026-09",
+    period: "2024—2026",
+    location: "Lyon, France",
+    summary: "Data management, marketing analytics, CRM, business intelligence, data-driven decision making, Python, Dataiku and applied data projects.",
+    tags: ["Data marketing", "CRM", "Business intelligence"]
   }
+];
+
+const terminalTimelineEntries = [
+  ...terminalExperienceCatalog.map((experience) => ({
+    ...experience,
+    lane: "Jobs",
+    label: experience.shortCompany,
+    details: [["Role", experience.role], ["Company", experience.company]]
+  })),
+  ...terminalEducationCatalog.map((education) => ({
+    ...education,
+    lane: "Education",
+    label: education.shortTitle,
+    details: [["Education", education.title], ["School", education.school]]
+  }))
 ];
 
 const terminalEnglishSkillCatalog = {
@@ -599,30 +619,52 @@ const terminalEnglishSkillCatalog = {
 };
 
 const terminalEnglishToolCatalog = [
-  ["Data and BI", "SQL", "Customer database segmentation and analysis"],
-  ["Data and BI", "Python", "Data preparation, analysis and modeling"],
-  ["Data and BI", "Power BI", "Operational dashboards"],
-  ["Data and BI", "DAX", "Measures and business logic in Power BI"],
-  ["Data and BI", "Excel", "Ad hoc analysis and operational controls"],
-  ["Data and BI", "Teradata", "Queries on banking customer data"],
-  ["Data and BI", "SAS", "Data processing and analysis"],
-  ["Data and BI", "Alteryx", "Data preparation and workflow automation"],
-  ["Data and BI", "Dataiku", "Data projects completed during training"],
-  ["Data and BI", "scikit-learn / XGBoost / SHAP", "Scoring and explainability for the churn project"],
-  ["Web and applications", "React / TypeScript", "Analytical application interfaces"],
-  ["Web and applications", "JavaScript / HTML / CSS", "Websites and web tools"],
-  ["Web and applications", "Streamlit", "Interactive data applications"],
-  ["Web and applications", "Dash", "Analytical dashboard for the music project"],
-  ["Web and applications", "Tauri", "Local desktop applications"],
-  ["Web and applications", "SQLite / MySQL", "Local storage and relational models"],
-  ["Web and applications", "Three.js / WebGL", "3D visualization of GitHub repositories"],
-  ["Web and applications", "Git", "Project versioning and publishing"],
-  ["Visualization and design", "Plotly", "Interactive charts in data applications"],
-  ["Visualization and design", "Figma", "Interface prototyping"],
-  ["CRM and operations", "Adobe Campaign", "Campaign targeting and execution"],
-  ["CRM and operations", "Everwin", "Portfolio administration and reporting"],
-  ["Automation", "Whisper", "Local audio transcription"],
-  ["Automation", "GitHub API", "Repository metadata collection"]
+  ["Data and BI", "SQL", "Query language for databases"],
+  ["Data and BI", "Python", "General-purpose language, widely used in data"],
+  ["Data and BI", "dbt", "Versioned and tested SQL transformations"],
+  ["Data and BI", "Trino", "Distributed SQL engine across sources"],
+  ["Data and BI", "Apache Iceberg", "Open table format for data lakes"],
+  ["Data and BI", "dlt", "Python library for loading data"],
+  ["Data and BI", "Dagster", "Orchestrator built around data assets"],
+  ["Data and BI", "Airflow", "Workflow scheduling in Python"],
+  ["Data and BI", "PostgreSQL", "Open source relational database"],
+  ["Data and BI", "Power BI", "Microsoft BI platform"],
+  ["Data and BI", "Superset", "Open source BI platform by Apache"],
+  ["Governance", "OpenMetadata", "Data catalog, lineage and quality"],
+  ["Governance", "OPA", "Access policy engine (policy as code)"],
+  ["Governance", "Keycloak", "Identity management and single sign-on"],
+  ["AI", "MCP", "Protocol connecting LLMs to tools and data"],
+  ["AI", "AI agents / RAG", "LLMs that take action and rely on sources"],
+  ["AI", "Claude Code / Codex", "AI agents for development"],
+  ["Data and BI", "DAX", "Power BI calculation language"],
+  ["Data and BI", "Tableau", "Interactive data visualization"],
+  ["Data and BI", "Qlik", "BI platform with an associative engine"],
+  ["Data and BI", "R", "Language dedicated to statistics"],
+  ["Data and BI", "Excel", "Spreadsheet for quick analysis and calculations"],
+  ["Data and BI", "Teradata", "Data warehouse for large volumes"],
+  ["Data and BI", "SAS", "Statistical analysis software"],
+  ["Data and BI", "Alteryx", "Low-code data preparation"],
+  ["Data and BI", "Dataiku", "Collaborative data science platform"],
+  ["Data and BI", "scikit-learn", "Machine learning in Python"],
+  ["Data and BI", "XGBoost", "Gradient boosting models"],
+  ["Data and BI", "SHAP", "Explanation of model predictions"],
+  ["Web and applications", "FastAPI", "Web APIs in Python"],
+  ["Web and applications", "Docker", "Applications isolated in containers"],
+  ["Web and applications", "GitLab CI", "Automated tests and deployments"],
+  ["Web and applications", "React / TypeScript", "Web interfaces with typed components"],
+  ["Web and applications", "JavaScript / HTML / CSS", "Core languages of the web"],
+  ["Web and applications", "Streamlit", "Data web applications in Python"],
+  ["Web and applications", "Dash", "Python web dashboards based on Plotly"],
+  ["Web and applications", "Tauri", "Lightweight desktop apps with web and Rust"],
+  ["Web and applications", "SQLite / MySQL", "Relational databases, embedded and server"],
+  ["Web and applications", "Three.js / WebGL", "3D graphics in the browser"],
+  ["Web and applications", "Git", "Code version control"],
+  ["Visualization and design", "Plotly", "Interactive charting library"],
+  ["Visualization and design", "Figma", "Interface and prototype design"],
+  ["CRM and operations", "Adobe Campaign", "Multichannel marketing campaign management"],
+  ["CRM and operations", "Everwin", "Project-based ERP"],
+  ["Automation", "Whisper", "Open source speech recognition by OpenAI"],
+  ["Automation", "GitHub API", "Programmatic access to GitHub data"]
 ];
 
 const terminalSpanishSkillCatalog = {
@@ -689,30 +731,52 @@ const terminalSpanishSkillCatalog = {
 };
 
 const terminalSpanishToolCatalog = [
-  ["Datos y BI", "SQL", "Segmentación y análisis de bases de clientes"],
-  ["Datos y BI", "Python", "Preparación, análisis y modelado de datos"],
-  ["Datos y BI", "Power BI", "Dashboards de gestión"],
-  ["Datos y BI", "DAX", "Medidas y lógica de negocio en Power BI"],
-  ["Datos y BI", "Excel", "Análisis ad hoc y controles operativos"],
-  ["Datos y BI", "Teradata", "Consultas sobre datos de clientes bancarios"],
-  ["Datos y BI", "SAS", "Procesamiento y análisis de datos"],
-  ["Datos y BI", "Alteryx", "Preparación y automatización de flujos de datos"],
-  ["Datos y BI", "Dataiku", "Proyectos de datos realizados durante la formación"],
-  ["Datos y BI", "scikit-learn / XGBoost / SHAP", "Scoring y explicabilidad en el proyecto de churn"],
-  ["Web y aplicaciones", "React / TypeScript", "Interfaces de aplicaciones analíticas"],
-  ["Web y aplicaciones", "JavaScript / HTML / CSS", "Sitios y herramientas web"],
-  ["Web y aplicaciones", "Streamlit", "Aplicaciones de datos interactivas"],
-  ["Web y aplicaciones", "Dash", "Dashboard analítico del proyecto musical"],
-  ["Web y aplicaciones", "Tauri", "Aplicaciones de escritorio locales"],
-  ["Web y aplicaciones", "SQLite / MySQL", "Almacenamiento local y modelos relacionales"],
-  ["Web y aplicaciones", "Three.js / WebGL", "Visualización 3D de repositorios de GitHub"],
-  ["Web y aplicaciones", "Git", "Versionado y publicación de proyectos"],
-  ["Visualización y diseño", "Plotly", "Gráficos interactivos en aplicaciones de datos"],
-  ["Visualización y diseño", "Figma", "Prototipado de interfaces"],
-  ["CRM y operaciones", "Adobe Campaign", "Segmentación y ejecución de campañas"],
-  ["CRM y operaciones", "Everwin", "Administración e informes de cartera"],
-  ["Automatización", "Whisper", "Transcripción de audio local"],
-  ["Automatización", "GitHub API", "Recopilación de metadatos de repositorios"]
+  ["Datos y BI", "SQL", "Lenguaje de consulta de bases de datos"],
+  ["Datos y BI", "Python", "Lenguaje generalista, muy usado en datos"],
+  ["Datos y BI", "dbt", "Transformaciones SQL versionadas y probadas"],
+  ["Datos y BI", "Trino", "Motor SQL distribuido y multifuente"],
+  ["Datos y BI", "Apache Iceberg", "Formato de tablas abierto para data lakes"],
+  ["Datos y BI", "dlt", "Biblioteca de Python para cargar datos"],
+  ["Datos y BI", "Dagster", "Orquestador centrado en los datos producidos"],
+  ["Datos y BI", "Airflow", "Planificación de workflows en Python"],
+  ["Datos y BI", "PostgreSQL", "Base de datos relacional open source"],
+  ["Datos y BI", "Power BI", "Plataforma de BI de Microsoft"],
+  ["Datos y BI", "Superset", "Plataforma de BI open source de Apache"],
+  ["Gobernanza", "OpenMetadata", "Catálogo de datos, linaje y calidad"],
+  ["Gobernanza", "OPA", "Motor de reglas de acceso (policy as code)"],
+  ["Gobernanza", "Keycloak", "Gestión de identidades e inicio de sesión único"],
+  ["IA", "MCP", "Protocolo que conecta los LLM con herramientas y datos"],
+  ["IA", "Agentes de IA / RAG", "LLM que actúan y se apoyan en fuentes"],
+  ["IA", "Claude Code / Codex", "Agentes de IA para el desarrollo"],
+  ["Datos y BI", "DAX", "Lenguaje de cálculo de Power BI"],
+  ["Datos y BI", "Tableau", "Visualización de datos interactiva"],
+  ["Datos y BI", "Qlik", "Plataforma de BI con motor asociativo"],
+  ["Datos y BI", "R", "Lenguaje dedicado a la estadística"],
+  ["Datos y BI", "Excel", "Hoja de cálculo para análisis rápidos"],
+  ["Datos y BI", "Teradata", "Almacén de datos para grandes volúmenes"],
+  ["Datos y BI", "SAS", "Software de análisis estadístico"],
+  ["Datos y BI", "Alteryx", "Preparación de datos en low-code"],
+  ["Datos y BI", "Dataiku", "Plataforma colaborativa de data science"],
+  ["Datos y BI", "scikit-learn", "Machine learning en Python"],
+  ["Datos y BI", "XGBoost", "Modelos de gradient boosting"],
+  ["Datos y BI", "SHAP", "Explicación de las predicciones de un modelo"],
+  ["Web y aplicaciones", "FastAPI", "Creación de API web en Python"],
+  ["Web y aplicaciones", "Docker", "Aplicaciones aisladas en contenedores"],
+  ["Web y aplicaciones", "GitLab CI", "Pruebas y despliegues automatizados"],
+  ["Web y aplicaciones", "React / TypeScript", "Interfaces web con componentes tipados"],
+  ["Web y aplicaciones", "JavaScript / HTML / CSS", "Lenguajes básicos de la web"],
+  ["Web y aplicaciones", "Streamlit", "Aplicaciones web de datos en Python"],
+  ["Web y aplicaciones", "Dash", "Dashboards web en Python basados en Plotly"],
+  ["Web y aplicaciones", "Tauri", "Aplicaciones de escritorio ligeras, web y Rust"],
+  ["Web y aplicaciones", "SQLite / MySQL", "Bases relacionales, embebida y de servidor"],
+  ["Web y aplicaciones", "Three.js / WebGL", "Gráficos 3D en el navegador"],
+  ["Web y aplicaciones", "Git", "Control de versiones del código"],
+  ["Visualización y diseño", "Plotly", "Biblioteca de gráficos interactivos"],
+  ["Visualización y diseño", "Figma", "Diseño de interfaces y prototipos"],
+  ["CRM y operaciones", "Adobe Campaign", "Gestión de campañas de marketing multicanal"],
+  ["CRM y operaciones", "Everwin", "ERP de gestión por proyectos"],
+  ["Automatización", "Whisper", "Reconocimiento de voz open source de OpenAI"],
+  ["Automatización", "GitHub API", "Acceso programático a los datos de GitHub"]
 ];
 
 const terminalFrenchSkillCatalog = {
@@ -779,30 +843,52 @@ const terminalFrenchSkillCatalog = {
 };
 
 const terminalFrenchToolCatalog = [
-  ["Data et BI", "SQL", "Segmentation et analyse de bases clients"],
-  ["Data et BI", "Python", "Préparation, analyse et modélisation de données"],
-  ["Data et BI", "Power BI", "Tableaux de bord de pilotage"],
-  ["Data et BI", "DAX", "Mesures et logique métier dans Power BI"],
-  ["Data et BI", "Excel", "Analyses ad hoc et controles opérationnels"],
-  ["Data et BI", "Teradata", "Requêtes sur les données clients bancaires"],
-  ["Data et BI", "SAS", "Traitements et analyses de données"],
-  ["Data et BI", "Alteryx", "Préparation et automatisation de flux de données"],
-  ["Data et BI", "Dataiku", "Projets data réalisés en formation"],
-  ["Data et BI", "scikit-learn / XGBoost / SHAP", "Scoring et explicabilité sur le projet churn"],
-  ["Web et applications", "React / TypeScript", "Interfaces d’applications analytiques"],
-  ["Web et applications", "JavaScript / HTML / CSS", "Sites et outils web"],
-  ["Web et applications", "Streamlit", "Applications data interactives"],
-  ["Web et applications", "Dash", "Dashboard analytique du projet musical"],
-  ["Web et applications", "Tauri", "Applications desktop locales"],
-  ["Web et applications", "SQLite / MySQL", "Stockage local et modeles relationnels"],
-  ["Web et applications", "Three.js / WebGL", "Visualisation 3D de dépots GitHub"],
-  ["Web et applications", "Git", "Versionnement et publication des projets"],
-  ["Visualisation et design", "Plotly", "Graphiques interactifs dans les applications data"],
-  ["Visualisation et design", "Figma", "Prototypage d’interfaces"],
-  ["CRM et opérations", "Adobe Campaign", "Ciblage et exécution de campagnes"],
-  ["CRM et opérations", "Everwin", "Administration et reporting de portefeuille"],
-  ["Automatisation", "Whisper", "Transcription audio locale"],
-  ["Automatisation", "GitHub API", "Collecte des métadonnées de dépots"]
+  ["Data et BI", "SQL", "Langage de requête des bases de données"],
+  ["Data et BI", "Python", "Langage généraliste, très utilisé en data"],
+  ["Data et BI", "dbt", "Transformations SQL versionnées et testées"],
+  ["Data et BI", "Trino", "Moteur SQL distribué, multi-sources"],
+  ["Data et BI", "Apache Iceberg", "Format de tables ouvert pour data lakes"],
+  ["Data et BI", "dlt", "Bibliothèque Python de chargement de données"],
+  ["Data et BI", "Dagster", "Orchestrateur centré sur les jeux de données"],
+  ["Data et BI", "Airflow", "Planification de workflows en Python"],
+  ["Data et BI", "PostgreSQL", "Base de données relationnelle open source"],
+  ["Data et BI", "Power BI", "Plateforme BI de Microsoft"],
+  ["Data et BI", "Superset", "Plateforme BI open source d’Apache"],
+  ["Gouvernance", "OpenMetadata", "Catalogue de données, lignage et qualité"],
+  ["Gouvernance", "OPA", "Moteur de règles d’accès (policy as code)"],
+  ["Gouvernance", "Keycloak", "Gestion des identités et connexion unique"],
+  ["IA", "MCP", "Protocole reliant les LLM aux outils et données"],
+  ["IA", "Agents IA / RAG", "LLM qui agissent et s’appuient sur des sources"],
+  ["IA", "Claude Code / Codex", "Agents IA pour le développement"],
+  ["Data et BI", "DAX", "Langage de calcul de Power BI"],
+  ["Data et BI", "Tableau", "Visualisation de données interactive"],
+  ["Data et BI", "Qlik", "Plateforme BI à moteur associatif"],
+  ["Data et BI", "R", "Langage dédié aux statistiques"],
+  ["Data et BI", "Excel", "Tableur, analyses et calculs rapides"],
+  ["Data et BI", "Teradata", "Entrepôt de données pour grands volumes"],
+  ["Data et BI", "SAS", "Logiciel d’analyse statistique"],
+  ["Data et BI", "Alteryx", "Préparation de données en low-code"],
+  ["Data et BI", "Dataiku", "Plateforme de data science collaborative"],
+  ["Data et BI", "scikit-learn", "Machine learning en Python"],
+  ["Data et BI", "XGBoost", "Modèles par gradient boosting"],
+  ["Data et BI", "SHAP", "Explication des prédictions d’un modèle"],
+  ["Web et applications", "FastAPI", "Création d’API web en Python"],
+  ["Web et applications", "Docker", "Applications isolées dans des conteneurs"],
+  ["Web et applications", "GitLab CI", "Tests et déploiements automatisés"],
+  ["Web et applications", "React / TypeScript", "Interfaces web en composants typés"],
+  ["Web et applications", "JavaScript / HTML / CSS", "Langages de base du web"],
+  ["Web et applications", "Streamlit", "Applications web data en Python"],
+  ["Web et applications", "Dash", "Dashboards web en Python, basés sur Plotly"],
+  ["Web et applications", "Tauri", "Applications de bureau légères, web et Rust"],
+  ["Web et applications", "SQLite / MySQL", "Bases relationnelles, embarquée et serveur"],
+  ["Web et applications", "Three.js / WebGL", "Graphismes 3D dans le navigateur"],
+  ["Web et applications", "Git", "Gestion de versions du code"],
+  ["Visualisation et design", "Plotly", "Bibliothèque de graphiques interactifs"],
+  ["Visualisation et design", "Figma", "Conception d’interfaces et de prototypes"],
+  ["CRM et opérations", "Adobe Campaign", "Gestion de campagnes marketing multicanales"],
+  ["CRM et opérations", "Everwin", "ERP de gestion à l’affaire"],
+  ["Automatisation", "Whisper", "Reconnaissance vocale open source d’OpenAI"],
+  ["Automatisation", "GitHub API", "Accès programmé aux données de GitHub"]
 ];
 
 function terminalGetSkillCatalog() {
@@ -818,7 +904,6 @@ function terminalGetToolCatalog() {
 }
 
 const terminalSkillsPageSize = 5;
-const terminalToolsPageSize = 10;
 const terminalSkillLoaders = {
   hard: {
     frames: ["⠋⠋⠋⠋", "⠙⠙⠙⠙", "⠹⠹⠹⠹", "⠸⠸⠸⠸", "⠼⠼⠼⠼", "⠴⠴⠴⠴", "⠦⠦⠦⠦", "⠧⠧⠧⠧", "⠇⠇⠇⠇", "⠏⠏⠏⠏"],
@@ -844,13 +929,11 @@ const terminalSkillLoaders = {
 
 let terminalActiveMenu = null;
 let terminalLastCommandTrigger = null;
-let terminalExperienceIndex = 0;
+let terminalTimelineIndex = 0;
 let terminalSkillsCategory = "hard";
 let terminalSkillsPage = 1;
 let terminalSkillsLoadTimer = null;
 let terminalSkillsLoaderTimer = null;
-let terminalToolsSearchQuery = "";
-let terminalToolsPage = 1;
 
 function terminalReadStorage(key, fallback) {
   try {
@@ -1070,25 +1153,60 @@ function terminalMoveGlobalFocus(direction) {
 }
 
 function terminalGetNavigationShortcutNumber(event) {
-  const codeMatch = /^Digit([1-6])$/.exec(event.code);
-  const keyMatch = /^([1-6])$/.exec(event.key);
+  const codeMatch = /^Digit([1-5])$/.exec(event.code);
+  const keyMatch = /^([1-5])$/.exec(event.key);
   const shortcut = codeMatch?.[1] || keyMatch?.[1];
   return shortcut ? Number(shortcut) : null;
 }
 
-function terminalRenderExperienceDetail(index = terminalExperienceIndex) {
+function terminalCreateResults(results) {
+  const create = (className, text = "") => {
+    const element = document.createElement("span");
+    element.className = className;
+    element.textContent = text;
+    return element;
+  };
+  const createUnits = (length, modifier = "") =>
+    Array.from({ length }, () => create(`result-unit ${modifier}`.trim()));
+
+  const list = document.createElement("div");
+  list.className = "results";
+  results.forEach(({ value, label, count, scale, ratio, isRising }) => {
+    const item = document.createElement("p");
+    item.className = "result";
+    item.append(
+      create("result-value", getTranslatedValue(value)),
+      create("result-label", getTranslatedValue(label))
+    );
+
+    let marks = [];
+    if (count) marks = createUnits(count);
+    else if (scale) marks = scale.map((step) => create("result-step", step));
+    else if (ratio) marks = [...createUnits(ratio[0], "is-before"), create("result-arrow", "→"), ...createUnits(ratio[1])];
+    else if (isRising) marks = [create("result-rise")];
+
+    if (marks.length) {
+      const chart = create("result-chart");
+      chart.setAttribute("aria-hidden", "true");
+      chart.append(...marks);
+      item.append(chart);
+    }
+    list.append(item);
+  });
+  return list;
+}
+
+function terminalRenderTimelineDetail(entry) {
   const detail = document.querySelector("[data-experience-detail]");
-  const experience = terminalExperienceCatalog[index];
-  if (!detail || !experience) return;
+  if (!detail) return;
 
   const metadata = document.createElement("dl");
   metadata.className = "experience-detail-meta";
 
   [
-    ["Role", experience.role],
-    ["Company", experience.company],
-    ["Period", experience.period],
-    ["Location", experience.location]
+    ...entry.details,
+    ["Period", entry.period],
+    ["Location", entry.location]
   ].forEach(([label, value]) => {
     const row = document.createElement("div");
     const term = document.createElement("dt");
@@ -1101,130 +1219,170 @@ function terminalRenderExperienceDetail(index = terminalExperienceIndex) {
 
   const summary = document.createElement("p");
   summary.className = "experience-detail-summary";
-  summary.textContent = getTranslatedValue(experience.summary);
+  summary.textContent = getTranslatedValue(entry.summary);
+  detail.replaceChildren(metadata, summary);
+  if (entry.results) detail.prepend(terminalCreateResults(entry.results));
 
-  const responsibilities = document.createElement("ul");
-  responsibilities.className = "experience-detail-list";
-  experience.responsibilities.forEach((responsibility) => {
-    const item = document.createElement("li");
-    item.textContent = getTranslatedValue(responsibility);
-    responsibilities.append(item);
-  });
+  if (entry.responsibilities) {
+    const responsibilities = document.createElement("ul");
+    responsibilities.className = "experience-detail-list";
+    entry.responsibilities.forEach((responsibility) => {
+      const item = document.createElement("li");
+      item.textContent = getTranslatedValue(responsibility);
+      responsibilities.append(item);
+    });
+    detail.append(responsibilities);
+  }
 
   const tags = document.createElement("p");
   tags.className = "tag-row experience-detail-tags";
   tags.setAttribute("data-no-translate", "");
-  tags.textContent = experience.tags.join(" · ");
-
-  detail.replaceChildren(metadata, summary, responsibilities, tags);
-  detail.dataset.experienceIndex = String(index);
+  tags.textContent = entry.tags.map((tag) => getTranslatedValue(tag).toUpperCase()).join(" · ");
+  detail.append(tags);
 }
 
-function terminalGetExperienceTablePeriod(experience) {
-  return experience.tablePeriod;
+const terminalTimelineStart = 2021;
+const terminalTimelineLead = 1.25;
+const terminalTimelineLocations = [
+  { text: "Lyon", start: "2021-09", end: "2026-09" },
+  { text: "Strasbourg", start: "2026-10", end: null }
+];
+
+function terminalGetTimelineYear(value, isEnd = false) {
+  const [year, month] = value.split("-").map(Number);
+  return year + (month - (isEnd ? 0 : 1)) / 12;
 }
 
-function terminalRenderExperience(index = terminalExperienceIndex) {
-  const body = document.querySelector("[data-experience-list]");
-  if (!body) return;
+function terminalRenderTimeline(root) {
+  const today = new Date();
+  const now = today.getFullYear() + (today.getMonth() + today.getDate() / 31) / 12;
+  const span = now + terminalTimelineLead - terminalTimelineStart;
+  const toPercent = (years) => `${(years / span) * 100}%`;
+  const getPosition = (year) => toPercent(year - terminalTimelineStart);
 
-  terminalExperienceIndex = Math.min(
-    Math.max(Number(index) || 0, 0),
-    terminalExperienceCatalog.length - 1
+  const createBar = (tagName, { start, end }, text) => {
+    const bar = document.createElement(tagName);
+    const label = document.createElement("span");
+    const startYear = terminalGetTimelineYear(start);
+    const endYear = end ? terminalGetTimelineYear(end, true) : now + terminalTimelineLead;
+    label.className = "timeline-label";
+    label.textContent = getTranslatedValue(text);
+    bar.className = end ? "timeline-bar" : "timeline-bar timeline-bar-current";
+    bar.style.left = getPosition(startYear);
+    bar.style.width = toPercent(endYear - startYear);
+    bar.append(label);
+    return bar;
+  };
+
+  const createLane = (title, rows) => {
+    const lane = document.createElement("section");
+    const heading = document.createElement("h3");
+    heading.textContent = getTranslatedValue(title);
+    lane.append(heading);
+    rows.forEach((bars) => {
+      const row = document.createElement("div");
+      row.className = "timeline-row";
+      row.append(...bars);
+      lane.append(row);
+    });
+    return lane;
+  };
+
+  const createEntryBars = (lane) => terminalTimelineEntries.flatMap((entry, index) => {
+    if (entry.lane !== lane) return [];
+    const bar = createBar("button", entry, entry.label);
+    bar.type = "button";
+    bar.dataset.timelineIndex = String(index);
+    bar.setAttribute(
+      "aria-label",
+      [...entry.details.map(([, value]) => value), entry.period].map(getTranslatedValue).join(", ")
+    );
+    return [bar];
+  });
+
+  const marker = document.createElement("div");
+  const markerLabel = document.createElement("span");
+  marker.className = "timeline-now";
+  marker.style.left = getPosition(now);
+  marker.setAttribute("aria-hidden", "true");
+  markerLabel.textContent = getTranslatedValue("now");
+  marker.append(markerLabel);
+
+  const axis = document.createElement("div");
+  axis.className = "timeline-axis";
+  axis.setAttribute("aria-hidden", "true");
+  for (let year = terminalTimelineStart; year <= Math.ceil(now); year += 1) {
+    const tick = document.createElement("span");
+    tick.style.left = getPosition(year);
+    tick.textContent = String(year);
+    axis.append(tick);
+  }
+
+  root.replaceChildren(
+    marker,
+    createLane("Location", [terminalTimelineLocations.map((item) => createBar("span", item, item.text))]),
+    createLane("Education", [createEntryBars("Education")]),
+    createLane("Jobs", createEntryBars("Jobs").map((bar) => [bar])),
+    axis
   );
 
-  const fragment = document.createDocumentFragment();
-  terminalExperienceCatalog.forEach((experience, experienceIndex) => {
-    const isSelected = experienceIndex === terminalExperienceIndex;
-    const row = document.createElement("tr");
-    row.dataset.experienceIndex = String(experienceIndex);
-    row.id = `experience-row-${experienceIndex + 1}`;
-    row.tabIndex = isSelected ? 0 : -1;
-    row.setAttribute("aria-selected", String(isSelected));
-    row.setAttribute(
-      "aria-label",
-      [
-        getTranslatedValue(experience.tableRole),
-        getTranslatedValue(experience.tableCompany),
-        getTranslatedValue(experience.period)
-      ].join(", ")
-    );
-
-    [
-      getTranslatedValue(experience.tableRole),
-      getTranslatedValue(experience.tableCompany),
-      terminalGetExperienceTablePeriod(experience),
-      getTranslatedValue(experience.status)
-    ].forEach((value, cellIndex) => {
-      const cell = document.createElement("td");
-      cell.textContent = value;
-      if (cellIndex === 3) {
-        cell.className = experience.status === "CURRENT" ? "status-current" : "status-ended";
-      }
-      row.append(cell);
-    });
-
-    fragment.append(row);
+  root.querySelectorAll(".timeline-bar:not(.timeline-bar-current)").forEach((bar) => {
+    bar.classList.toggle("timeline-bar-outside", bar.firstElementChild.offsetWidth > bar.clientWidth);
   });
 
-  body.replaceChildren(fragment);
-  terminalRenderExperienceDetail(terminalExperienceIndex);
+  const scroller = root.closest("[data-timeline-scroll]");
+  scroller.scrollLeft = scroller.scrollWidth;
 }
 
-function terminalSelectExperience(index, shouldFocus = false) {
-  const nextIndex = Number(index);
-  if (!terminalExperienceCatalog[nextIndex]) return;
+function terminalSelectTimelineEntry(index, shouldFocus = false) {
+  const entry = terminalTimelineEntries[index];
+  if (!entry) return;
 
-  terminalExperienceIndex = nextIndex;
-  document.querySelectorAll("[data-experience-list] tr[data-experience-index]").forEach((row) => {
-    const isSelected = Number(row.dataset.experienceIndex) === terminalExperienceIndex;
-    row.tabIndex = isSelected ? 0 : -1;
-    row.setAttribute("aria-selected", String(isSelected));
+  terminalTimelineIndex = index;
+  document.querySelectorAll("[data-timeline-index]").forEach((bar) => {
+    const isSelected = Number(bar.dataset.timelineIndex) === index;
+    bar.tabIndex = isSelected ? 0 : -1;
+    bar.setAttribute("aria-pressed", String(isSelected));
+    if (isSelected && shouldFocus) bar.focus();
   });
-  terminalRenderExperienceDetail(terminalExperienceIndex);
-
-  if (shouldFocus) {
-    document
-      .querySelector(`[data-experience-list] tr[data-experience-index="${terminalExperienceIndex}"]`)
-      ?.focus({ preventScroll: true });
-  }
+  terminalRenderTimelineDetail(entry);
 }
 
-function terminalSetupExperience() {
-  const body = document.querySelector("[data-experience-list]");
-  if (!body || body.dataset.experienceReady === "true") return;
+function terminalSetupTimeline() {
+  const root = document.querySelector("[data-timeline]");
+  if (!root || root.dataset.timelineReady === "true") return;
 
-  body.dataset.experienceReady = "true";
-  terminalRenderExperience();
+  root.dataset.timelineReady = "true";
+  terminalRenderTimeline(root);
+  terminalSelectTimelineEntry(terminalTimelineIndex);
 
-  body.addEventListener("click", (event) => {
-    const row = event.target.closest("tr[data-experience-index]");
-    if (!row || !body.contains(row)) return;
-    terminalSelectExperience(row.dataset.experienceIndex, true);
+  root.addEventListener("click", (event) => {
+    const bar = event.target.closest("[data-timeline-index]");
+    if (bar) terminalSelectTimelineEntry(Number(bar.dataset.timelineIndex), true);
   });
 
-  body.addEventListener("keydown", (event) => {
-    const row = event.target.closest("tr[data-experience-index]");
-    if (!row || !body.contains(row)) return;
+  root.addEventListener("keydown", (event) => {
+    const bar = event.target.closest("[data-timeline-index]");
+    if (!bar) return;
 
-    const currentIndex = Number(row.dataset.experienceIndex);
+    // Up and down follow the rows, left and right follow time.
+    const bars = Array.from(root.querySelectorAll("[data-timeline-index]"));
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      const getStart = (item) => terminalTimelineEntries[item.dataset.timelineIndex].start;
+      bars.sort((first, second) => getStart(first).localeCompare(getStart(second)));
+    }
+    const currentIndex = bars.indexOf(bar);
     let nextIndex = currentIndex;
 
-    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
-      nextIndex = Math.min(currentIndex + 1, terminalExperienceCatalog.length - 1);
-    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
-      nextIndex = Math.max(currentIndex - 1, 0);
-    } else if (event.key === "Home") {
-      nextIndex = 0;
-    } else if (event.key === "End") {
-      nextIndex = terminalExperienceCatalog.length - 1;
-    } else if (event.key !== "Enter" && event.key !== " ") {
-      return;
-    }
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") nextIndex = Math.min(currentIndex + 1, bars.length - 1);
+    else if (event.key === "ArrowUp" || event.key === "ArrowLeft") nextIndex = Math.max(currentIndex - 1, 0);
+    else if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = bars.length - 1;
+    else return;
 
     event.preventDefault();
     event.stopPropagation();
-    terminalSelectExperience(nextIndex, true);
+    terminalSelectTimelineEntry(Number(bars[nextIndex].dataset.timelineIndex), true);
   });
 }
 
@@ -1378,120 +1536,6 @@ function terminalSelectSkillCategory(categoryKey, showLoading = true) {
   }, delay);
 }
 
-function terminalNormalizeSearchText(value) {
-  return value
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .toLocaleLowerCase(activeLanguage);
-}
-
-function terminalAppendHighlightedText(element, value, query) {
-  const text = String(value);
-  const normalizedQuery = terminalNormalizeSearchText(query.trim());
-  if (!normalizedQuery) {
-    element.textContent = text;
-    return;
-  }
-
-  const normalizedText = terminalNormalizeSearchText(text);
-  let cursor = 0;
-  let matchIndex = normalizedText.indexOf(normalizedQuery, cursor);
-
-  if (matchIndex < 0) {
-    element.textContent = text;
-    return;
-  }
-
-  while (matchIndex >= 0) {
-    if (matchIndex > cursor) {
-      element.append(document.createTextNode(text.slice(cursor, matchIndex)));
-    }
-
-    const mark = document.createElement("mark");
-    mark.className = "tool-search-highlight";
-    mark.textContent = text.slice(matchIndex, matchIndex + normalizedQuery.length);
-    element.append(mark);
-    cursor = matchIndex + normalizedQuery.length;
-    matchIndex = normalizedText.indexOf(normalizedQuery, cursor);
-  }
-
-  if (cursor < text.length) {
-    element.append(document.createTextNode(text.slice(cursor)));
-  }
-}
-
-function terminalRenderTools(query = terminalToolsSearchQuery) {
-  const body = document.querySelector("[data-tools-table-body]");
-  if (!body) return;
-
-  if (query !== terminalToolsSearchQuery) terminalToolsPage = 1;
-  terminalToolsSearchQuery = query;
-  const normalizedQuery = terminalNormalizeSearchText(query.trim());
-  const localizedRows = terminalGetToolCatalog().map(([category, tool, application]) => ({
-    category: getTranslatedValue(category),
-    tool,
-    application: getTranslatedValue(application)
-  }));
-
-  const matches = localizedRows.filter((row) => {
-    if (!normalizedQuery) return true;
-    return terminalNormalizeSearchText(
-      `${row.category} ${row.tool} ${row.application}`
-    ).includes(normalizedQuery);
-  });
-
-  const totalPages = Math.max(1, Math.ceil(matches.length / terminalToolsPageSize));
-  terminalToolsPage = Math.min(Math.max(terminalToolsPage, 1), totalPages);
-  const startIndex = (terminalToolsPage - 1) * terminalToolsPageSize;
-  const endIndex = Math.min(startIndex + terminalToolsPageSize, matches.length);
-  const fragment = document.createDocumentFragment();
-  matches.slice(startIndex, endIndex).forEach((row) => {
-    const tableRow = document.createElement("tr");
-    tableRow.tabIndex = 0;
-
-    [row.category, row.tool, row.application].forEach((cell) => {
-      const tableCell = document.createElement("td");
-      terminalAppendHighlightedText(tableCell, cell, query);
-      tableRow.append(tableCell);
-    });
-
-    fragment.append(tableRow);
-  });
-
-  if (!matches.length) {
-    const emptyRow = document.createElement("tr");
-    const emptyCell = document.createElement("td");
-    emptyCell.className = "tools-empty";
-    emptyCell.colSpan = 3;
-    emptyCell.textContent = getTranslatedValue("No tools match this search.");
-    emptyRow.append(emptyCell);
-    fragment.append(emptyRow);
-  }
-
-  body.replaceChildren(fragment);
-  terminalUpdateDatabasePager(
-    "tools",
-    terminalToolsPage,
-    totalPages,
-    matches.length,
-    startIndex,
-    endIndex
-  );
-}
-
-function terminalUpdateToolsSearchDisplay() {
-  const root = document.querySelector("[data-tools-search-root]");
-  const input = document.querySelector("[data-tools-search-input]");
-  const display = document.querySelector("[data-tools-search-display]");
-  const text = document.querySelector("[data-tools-search-text]");
-  if (!root || !input || !display || !text) return;
-
-  const query = input.value;
-  text.textContent = query || getTranslatedValue("Type a tool, category or use");
-  display.classList.toggle("terminal-input-placeholder", !query);
-  root.classList.toggle("has-value", Boolean(query));
-}
-
 function terminalSetupSkillsDatabase() {
   const drawerPanel = document.querySelector("[data-skills-drawer-panel]");
   const drawerToggle = document.querySelector("[data-skills-drawer-toggle]");
@@ -1565,188 +1609,275 @@ function terminalSetupSkillsDatabase() {
   terminalSelectSkillCategory(terminalSkillsCategory, true);
 }
 
-function terminalSetupToolsSearch() {
-  const root = document.querySelector("[data-tools-search-root]");
-  const input = document.querySelector("[data-tools-search-input]");
-  const previous = document.querySelector("[data-tools-prev]");
-  const next = document.querySelector("[data-tools-next]");
-  if (!root || !input || !previous || !next) return;
+const terminalStackFlow = [
+  ["Ingestion", ["dlt", "Alteryx"]],
+  ["Storage", ["Apache Iceberg", "PostgreSQL", "Teradata"]],
+  ["Processing", ["Trino", "dbt", "SQL", "Python"]],
+  ["Reporting", ["Power BI", "DAX", "Superset", "Tableau", "Qlik", "Excel"]]
+];
+const terminalStackCross = [
+  ["Orchestration", ["Dagster", "Airflow"]],
+  ["Governance", ["OpenMetadata", "OPA", "Keycloak"]],
+  ["AI", ["AI agents / RAG", "MCP"]]
+];
+const terminalStackAround = [
+  ["Analysis", ["R", "SAS", "Dataiku", "scikit-learn", "XGBoost", "SHAP", "Plotly"]],
+  ["Development", ["Git", "GitLab CI", "Docker", "FastAPI", "Claude Code / Codex"]],
+  ["Applications", ["React / TypeScript", "JavaScript / HTML / CSS", "Streamlit", "Dash", "Tauri", "SQLite / MySQL", "Three.js / WebGL", "Figma"]],
+  ["Business", ["Adobe Campaign", "Everwin", "Whisper", "GitHub API"]]
+];
 
-  terminalRenderTools("");
-  terminalUpdateToolsSearchDisplay();
+function terminalSetupStack() {
+  const platform = document.querySelector('[data-stack="platform"]');
+  const around = document.querySelector('[data-stack="around"]');
+  const detail = document.querySelector("[data-stack-detail]");
+  if (!platform || !around || !detail) return;
 
-  input.addEventListener("input", () => {
-    terminalRenderTools(input.value);
-    terminalUpdateToolsSearchDisplay();
-  });
+  // The three catalogs list the same tools in the same order.
+  const catalog = terminalGetToolCatalog();
+  const createTool = (name) => {
+    const index = terminalEnglishToolCatalog.findIndex(([, tool]) => tool === name);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "stack-tool";
+    button.dataset.stackTool = String(index);
+    button.textContent = catalog[index][1];
+    return button;
+  };
+  const createGroup = (className, [title, tools]) => {
+    const group = document.createElement("section");
+    const heading = document.createElement("h3");
+    const list = document.createElement("div");
+    group.className = className;
+    list.className = "stack-tools";
+    heading.textContent = getTranslatedValue(title);
+    list.append(...tools.map(createTool));
+    group.append(heading, list);
+    return group;
+  };
 
-  input.addEventListener("search", () => {
-    terminalRenderTools(input.value);
-    terminalUpdateToolsSearchDisplay();
-  });
+  const flow = document.createElement("div");
+  flow.className = "stack-flow";
+  flow.append(...terminalStackFlow.map((group) => createGroup("stack-step", group)));
+  platform.replaceChildren(flow, ...terminalStackCross.map((group) => createGroup("stack-layer", group)));
+  around.replaceChildren(...terminalStackAround.map((group) => createGroup("stack-layer", group)));
 
-  input.addEventListener("focus", () => {
-    root.classList.add("is-focused");
-    terminalUpdateToolsSearchDisplay();
-  });
+  const tools = Array.from(document.querySelectorAll("[data-stack-tool]"));
+  const select = (selected, shouldFocus = false) => {
+    tools.forEach((tool) => {
+      tool.tabIndex = tool === selected ? 0 : -1;
+      tool.setAttribute("aria-pressed", String(tool === selected));
+    });
+    if (shouldFocus) selected.focus();
+    const [, name, usage] = catalog[selected.dataset.stackTool];
+    const title = document.createElement("strong");
+    title.textContent = name;
+    detail.replaceChildren(title, ` ${usage}`);
+  };
 
-  input.addEventListener("blur", () => {
-    root.classList.remove("is-focused");
-    terminalUpdateToolsSearchDisplay();
-  });
-
-  input.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && input.value) {
+  tools.forEach((tool) => {
+    tool.addEventListener("click", () => select(tool, true));
+    tool.addEventListener("keydown", (event) => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
       event.preventDefault();
-      input.value = "";
-      terminalRenderTools("");
-      terminalUpdateToolsSearchDisplay();
-    } else if (event.key === "ArrowDown") {
-      const firstRow = document.querySelector("[data-tools-table-body] tr[tabindex='0']");
-      if (firstRow) {
-        event.preventDefault();
-        event.stopPropagation();
-        firstRow.focus();
-      }
+      event.stopPropagation();
+      select(tools[Math.min(Math.max(tools.indexOf(tool) + step, 0), tools.length - 1)], true);
+    });
+  });
+  select(tools.find((tool) => tool.textContent === "Apache Iceberg"));
+}
+
+function terminalSetupChat() {
+  const root = document.querySelector("[data-chat]");
+  // Without animation, the whole conversation simply stays on screen.
+  if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const messages = Array.from(root.querySelectorAll("p"), (paragraph) => {
+    const prompt = paragraph.querySelector(".chat-prompt");
+    // Keep the links: a message is a list of texts, each with its optional link.
+    const parts = [];
+    const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (prompt.contains(node)) continue;
+      parts.push({ text: node.textContent, link: node.parentElement.closest("a") });
     }
+    parts[0].text = parts[0].text.trimStart();
+    return {
+      prompt: prompt.textContent,
+      parts,
+      length: parts.reduce((total, part) => total + part.text.length, 0),
+      isVisitor: paragraph.hasAttribute("data-chat-visitor"),
+      language: paragraph.lang
+    };
   });
+  const hints = window.matchMedia("(pointer: coarse)").matches
+    ? { fr: "touchez pour répondre", en: "tap to reply" }
+    : { fr: "cliquez pour répondre", en: "click to reply" };
 
-  previous.addEventListener("click", () => {
-    if (terminalToolsPage <= 1) return;
-    terminalToolsPage -= 1;
-    terminalRenderTools(terminalToolsSearchQuery);
-  });
+  const log = document.createElement("div");
+  const caret = document.createElement("span");
+  log.className = "chat-log";
+  log.setAttribute("aria-hidden", "true");
+  log.tabIndex = -1;
+  caret.className = "chat-caret";
+  root.append(log);
+  root.classList.add("is-live");
 
-  next.addEventListener("click", () => {
-    const normalizedQuery = terminalNormalizeSearchText(terminalToolsSearchQuery.trim());
-    const matchCount = terminalGetToolCatalog().filter(([category, tool, application]) => {
-      if (!normalizedQuery) return true;
-      const localizedCategory = getTranslatedValue(category);
-      const localizedApplication = getTranslatedValue(application);
-      return terminalNormalizeSearchText(
-        `${localizedCategory} ${tool} ${localizedApplication}`
-      ).includes(normalizedQuery);
-    }).length;
-    const totalPages = Math.max(1, Math.ceil(matchCount / terminalToolsPageSize));
-    if (terminalToolsPage >= totalPages) return;
-    terminalToolsPage += 1;
-    terminalRenderTools(terminalToolsSearchQuery);
+  const wait = (duration) => new Promise((resolve) => window.setTimeout(resolve, duration));
+  // Resolves when the visitor clicks, or by itself if they only want to watch.
+  let answer = null;
+  const waitForVisitor = (duration) => new Promise((resolve) => {
+    const timer = window.setTimeout(() => answer(), duration);
+    answer = () => {
+      window.clearTimeout(timer);
+      answer = null;
+      resolve();
+    };
   });
+  const pause = async (duration) => {
+    caret.classList.add("is-blinking");
+    await wait(duration);
+    caret.classList.remove("is-blinking");
+  };
+
+  // Returns the function that shows the first characters of the message.
+  const addLine = ({ prompt, parts, isVisitor }) => {
+    const line = document.createElement("p");
+    const label = document.createElement("span");
+    const elements = parts.map(({ link }) => {
+      const element = link ? link.cloneNode(false) : document.createElement("span");
+      if (link) element.tabIndex = -1;
+      return element;
+    });
+    label.className = "chat-prompt";
+    label.textContent = prompt;
+    line.classList.toggle("is-visitor", isVisitor);
+    line.append(label, " ", ...elements, caret);
+    log.append(line);
+    log.scrollTop = log.scrollHeight;
+    return (length) => {
+      let remaining = length;
+      parts.forEach(({ text }, index) => {
+        elements[index].textContent = text.slice(0, Math.max(remaining, 0));
+        remaining -= text.length;
+      });
+      log.scrollTop = log.scrollHeight;
+    };
+  };
+
+  const writeMessage = async (message) => {
+    const show = addLine(message);
+    await pause(600);
+    for (let length = 1; length <= message.length; length += 1) {
+      show(length);
+      await wait(25 + Math.random() * 40);
+    }
+  };
+
+  const writeReply = async (message) => {
+    const show = addLine(message);
+    const hint = document.createElement("span");
+    hint.className = "chat-hint";
+    hint.textContent = ` ▸ ${hints[message.language]}`;
+    caret.after(hint);
+    caret.classList.add("is-blinking");
+    await waitForVisitor(6000);
+    hint.remove();
+    caret.classList.remove("is-blinking");
+
+    // Uneven rhythm, with a short hesitation after a word or a punctuation mark.
+    const text = message.parts.map((part) => part.text).join("");
+    for (let length = 1; length <= text.length; length += 1) {
+      show(length);
+      const character = text[length - 1];
+      const hesitation = /[.,?!]/.test(character) ? 180 : character === " " ? 50 : 0;
+      await wait(30 + Math.random() * 60 + Math.random() * hesitation);
+    }
+  };
+
+  const handleKey = (event) => {
+    if (terminalActiveMenu || event.ctrlKey || event.metaKey || event.altKey) return;
+    const isTextKey = event.key.length === 1 || event.key === "Enter" || event.key === "Backspace";
+    if (!isTextKey) return;
+    if ((event.key === " " || event.key === "Enter") && event.target.closest("a, button")) return;
+    if (!answer) return;
+    event.preventDefault();
+    answer();
+  };
+  const handleClick = (event) => {
+    if (!event.target.closest("a")) answer?.();
+  };
+
+  const run = async () => {
+    document.addEventListener("keydown", handleKey);
+    root.addEventListener("click", handleClick);
+    for (const message of messages) {
+      await (message.isVisitor ? writeReply(message) : writeMessage(message));
+      await pause(500);
+    }
+    // The conversation is over: give the keyboard back to the page.
+    document.removeEventListener("keydown", handleKey);
+    root.removeEventListener("click", handleClick);
+    root.classList.add("is-over");
+    caret.classList.add("is-blinking");
+  };
+  run();
 }
 
 function terminalSetupCertificatePreviews() {
-  const rows = Array.from(document.querySelectorAll("[data-certificate-previews]"));
-  const popover = document.querySelector("[data-certificate-popover]");
-  const rail = document.querySelector("[data-certificate-preview-rail]");
+  const tiles = Array.from(document.querySelectorAll("[data-certificate-previews]"));
   const viewer = document.getElementById("certificate-viewer");
-  if (!rows.length || !popover || !rail || !viewer) return;
+  if (!tiles.length || !viewer) return;
 
-  let activeRow = null;
   let rotationTimer = 0;
-  let pointerX = 0;
-  let pointerY = 0;
 
-  const closePreview = () => {
-    window.clearTimeout(rotationTimer);
-    if (activeRow) activeRow.setAttribute("aria-expanded", "false");
-    activeRow = null;
-    popover.hidden = true;
-    viewer.replaceChildren();
-    rail.replaceChildren();
-  };
-
-  const positionPreview = () => {
-    if (!activeRow || popover.hidden) return;
-
-    const popoverRect = popover.getBoundingClientRect();
-    const rowRect = activeRow.getBoundingClientRect();
-    const gutter = Math.max(8, Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);
-    const originX = pointerX ?? rowRect.right;
-    const originY = pointerY ?? rowRect.top;
-    const maxLeft = Math.max(gutter, window.innerWidth - popoverRect.width - gutter);
-    const maxTop = Math.max(gutter, window.innerHeight - popoverRect.height - gutter);
-    const left = Math.min(Math.max(originX + gutter, gutter), maxLeft);
-    const top = Math.min(Math.max(originY + gutter, gutter), maxTop);
-
-    popover.style.left = `${Math.round(left)}px`;
-    popover.style.top = `${Math.round(top)}px`;
-  };
-
-  const openPreview = (row, expand = false) => {
-    if (activeRow !== row) closePreview();
-    activeRow = row;
-
-    if (expand) {
-      popover.hidden = true;
-      row.setAttribute("aria-expanded", "true");
-      viewer.setAttribute("aria-label", getTranslatedValue("Certificate preview"));
-      viewer.showModal();
-      if (rail.firstElementChild) {
-        viewer.append(rail.firstElementChild);
-        return;
-      }
-    }
-
-    const title = row.cells?.[0]?.textContent.trim() || getTranslatedValue("Certificate preview");
-    const sources = row.dataset.certificatePreviews.split("|").filter(Boolean);
+  const openViewer = (title, sources) => {
     const image = document.createElement("img");
     let sourceIndex = 0;
 
     const showSource = () => {
       image.src = sources[sourceIndex];
       image.alt = sources.length > 1 ? `${title} ${sourceIndex + 1}/${sources.length}` : title;
-      image.addEventListener("load", positionPreview, { once: true });
-    };
-
-    const scheduleRotation = () => {
-      if (sources.length < 2) return;
-      const interval = 2000 + Math.random() * 1000;
-      rotationTimer = window.setTimeout(() => {
-        sourceIndex = (sourceIndex + 1) % sources.length;
-        showSource();
-        scheduleRotation();
-      }, interval);
     };
 
     image.decoding = "async";
-    (expand ? viewer : rail).append(image);
-    sources.slice(1).forEach((source) => {
-      const preload = new Image();
-      preload.src = source;
-    });
     showSource();
-    scheduleRotation();
+    viewer.setAttribute("aria-label", getTranslatedValue("Certificate preview"));
+    viewer.replaceChildren(image);
+    viewer.showModal();
 
-    popover.hidden = expand;
-    window.requestAnimationFrame(positionPreview);
+    if (sources.length > 1) {
+      rotationTimer = window.setInterval(() => {
+        sourceIndex = (sourceIndex + 1) % sources.length;
+        showSource();
+      }, 2500);
+    }
   };
 
-  rows.forEach((row) => {
-    row.setAttribute("aria-controls", viewer.id);
-    const followMouse = (event) => {
-      if (event.pointerType !== "mouse" || viewer.open) return;
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-      if (activeRow !== row) openPreview(row);
-      positionPreview();
+  tiles.forEach((tile) => {
+    const sources = tile.dataset.certificatePreviews.split("|");
+    const image = tile.querySelector("img");
+    // The color version is only downloaded when it is about to be shown.
+    const loadColor = () => {
+      if (image.hasAttribute("src")) return;
+      image.addEventListener("load", () => image.classList.add("is-loaded"), { once: true });
+      image.src = sources[0];
     };
-    row.addEventListener("pointerenter", followMouse);
-    row.addEventListener("pointermove", followMouse);
-    row.addEventListener("pointerleave", () => {
-      if (!viewer.open && activeRow === row) closePreview();
-    });
-    row.addEventListener("click", () => openPreview(row, true));
-    row.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter" && event.key !== " ") return;
-      event.preventDefault();
-      openPreview(row, true);
+
+    tile.addEventListener("pointerenter", loadColor);
+    tile.addEventListener("focus", loadColor);
+    tile.addEventListener("click", () => {
+      openViewer(tile.querySelector(".certificate-title").textContent.trim(), sources);
     });
   });
 
   viewer.addEventListener("click", () => viewer.close());
-  viewer.addEventListener("close", closePreview);
-  window.addEventListener("resize", positionPreview);
-  window.addEventListener("scroll", positionPreview, true);
+  viewer.addEventListener("close", () => {
+    window.clearInterval(rotationTimer);
+    viewer.replaceChildren();
+  });
 }
 
 function terminalSetupProjectRepositoryLoaders() {
@@ -2089,10 +2220,11 @@ document.addEventListener("DOMContentLoaded", () => {
   terminalSetupThemePreference();
   terminalSetupCommands();
   terminalSetupAccordions();
-  terminalSetupExperience();
+  terminalSetupTimeline();
   terminalSetupSkillsDatabase();
-  terminalSetupToolsSearch();
+  terminalSetupStack();
   terminalSetupCertificatePreviews();
+  terminalSetupChat();
   terminalSetupProjectPicker();
   terminalSetupProjectRepositoryLoaders();
   terminalSetupKeyboard();

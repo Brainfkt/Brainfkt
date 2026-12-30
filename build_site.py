@@ -11,7 +11,6 @@ ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "_site_src"
 SECTIONS = {
     "experience": {"en": "jobs", "fr": "experience", "es": "experiencia"},
-    "education": {"en": "education", "fr": "formation", "es": "formacion"},
     "skills": {"en": "skills", "fr": "competences", "es": "competencias"},
     "projects": {"en": "projects", "fr": "projets", "es": "proyectos"},
     "certifications": {"en": "certifications", "fr": "certifications", "es": "certificaciones"},

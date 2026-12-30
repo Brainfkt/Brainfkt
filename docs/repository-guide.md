@@ -14,13 +14,20 @@ Il contient aussi les scripts qui mettent a jour automatiquement les cartes SVG 
 | `README.md` | README de profil GitHub. Il affiche les cartes SVG dynamiques et des liens vers le CV et le site. |
 | `dark_mode.svg` / `light_mode.svg` | Cartes de profil affichees selon le theme GitHub clair ou sombre. |
 | `today.py` | Script Python qui recupere les statistiques GitHub et reecrit les SVG. |
+| `update_stars.py` | Script Python qui recalcule le total d'étoiles avec l'API REST, après `today.py`. |
+| `cache/` | Dépendances Python (`requirements.txt`) et cache du comptage des lignes de code. |
+| `tests/` | Tests des scripts et de la structure des SVG. |
 | `.github/workflows/build.yaml` | Workflow GitHub Actions qui regenere les SVG automatiquement. |
-| `index.html` | Page principale du site portfolio. |
+| `_site_src/` | Sources du site : gabarit HTML et traductions JSON. |
+| `build_site.py` | Génère les pages HTML du site à partir de `_site_src/`. |
+| `build_certificates.py` | Génère les vignettes en noir et blanc des certifications. |
+| `index.html`, `en/`, `fr/`, `es/` | Pages générées. Ne pas les modifier à la main. |
 | `styles.css` | Feuille de style du site portfolio. |
-| `script.js` | Interactions front-end du site. |
+| `script.js` | Interactions front-end du site, données des expériences, des compétences et des outils. |
 | `assets/` | Logos, images et visuels utilises par le site. |
 | `cv-enzo-de-matos.pdf` | CV public. |
 | `CNAME` | Domaine personnalise GitHub Pages. |
+| `robots.txt` | Autorise les moteurs de recherche à indexer le site. |
 | `LICENSE` | Conditions de reutilisation du code et des contenus. |
 
 ## README de profil
@@ -38,8 +45,7 @@ Le README contient aussi des liens vers :
 
 - le CV en version web ;
 - le CV en telechargement direct ;
-- le site portfolio ;
-- ce guide du depot.
+- le site portfolio.
 
 ## Mise a jour automatique des SVG
 
@@ -49,7 +55,7 @@ Il calcule notamment :
 
 - l'age ;
 - le nombre de commits ;
-- les etoiles ;
+- les etoiles (recalculées ensuite par `update_stars.py`) ;
 - les repositories ;
 - les contributions ;
 - les followers ;
@@ -58,14 +64,14 @@ Il calcule notamment :
 
 La barre des langages affiche les 6 premiers langages puis regroupe les langages restants dans `Other`.
 
-Le script utilise l'API GitHub GraphQL avec deux variables d'environnement :
+`today.py` utilise l'API GitHub GraphQL et `update_stars.py` l'API REST. Les deux lisent ces variables d'environnement :
 
-```text
-ACCESS_TOKEN
-USER_NAME
-```
+- `ACCESS_TOKEN` : jeton GitHub, obligatoire ;
+- `USER_NAME` : compte à analyser, `Brainfkt` par défaut.
 
 Si l'appel API des langages echoue, le script conserve l'ancienne barre presente dans les SVG au lieu de l'effacer.
+
+Le portrait et les autres lignes (rôle, outils, contact) ne sont pas générés : ils se modifient à la main dans les deux SVG. Chaque ligne de texte fait 60 caractères, points compris, pour garder l'alignement à droite. Les nuances du portrait diffèrent entre le thème clair et le thème sombre.
 
 ## Automatisation GitHub Actions
 
@@ -74,44 +80,81 @@ Le workflow `.github/workflows/build.yaml` execute la generation automatiquement
 Il se lance :
 
 - a chaque push sur `main` ;
-- tous les jours a `04:00 UTC` ;
+- chaque nuit, avec plusieurs créneaux entre `22:07` et `06:17 UTC` ;
 - manuellement avec `workflow_dispatch`.
+
+Les créneaux couvrent minuit à Paris, en été comme en hiver, et compensent les retards de GitHub. Une fois la mise à jour du jour publiée, les créneaux suivants s'arrêtent sans rien faire.
 
 Le workflow :
 
 1. clone le depot ;
 2. installe Python ;
 3. installe les dependances depuis `cache/requirements.txt` ;
-4. execute `python today.py` ;
-5. commit les fichiers modifies ;
-6. push les changements vers `main`.
+4. execute `python today.py`, puis `python update_stars.py` ;
+5. commit les deux SVG et le cache s'ils ont changé ;
+6. push les changements vers `main`, en recommençant si la branche a avancé entre-temps.
 
 Le secret GitHub Actions `ACCESS_TOKEN` doit exister pour que le script puisse interroger l'API GitHub.
 
 ## Site portfolio
 
-GitHub Pages sert les pages HTML générées à la racine et dans `en/`, `fr/` et `es/`. Pour modifier le contenu, éditer `_site_src/portfolio.html` ou les traductions JSON de ce dossier. Régénérer les pages avec `python -m pip install lxml` puis `python build_site.py` et inclure les fichiers générés dans le même commit.
+GitHub Pages sert les pages HTML générées à la racine et dans `en/`, `fr/` et `es/`. Ne pas modifier ces pages : modifier les sources, puis tout régénérer.
+
+### Où modifier le contenu
+
+| Contenu | Fichier |
+| --- | --- |
+| Présentation, projets, certifications, langues, menus | `_site_src/portfolio.html` |
+| Traductions, titres et descriptions des pages | `_site_src/en.json`, `fr.json` et `es.json` |
+| Expériences et formations de la frise | `terminalExperienceCatalog`, `terminalEducationCatalog` et `terminalTimelineLocations` dans `script.js` |
+| Compétences | `terminalEnglishSkillCatalog`, `terminalFrenchSkillCatalog` et `terminalSpanishSkillCatalog` dans `script.js` |
+| Outils | `terminalEnglishToolCatalog`, `terminalFrenchToolCatalog` et `terminalSpanishToolCatalog` dans `script.js` |
+
+### À savoir avant de modifier
+
+- **Traductions :** les textes anglais servent de clés. Si l'un d'eux change, mettre aussi à jour sa clé dans les trois fichiers JSON. `en.json` reformule certains textes.
+- **Frise :** chaque élément est placé selon ses champs `start` et `end`. `end: null` signale ce qui est en cours.
+- **Outils :** un outil doit figurer au même rang dans les trois catalogues, puis dans `terminalStackFlow`, `terminalStackCross` ou `terminalStackAround`, qui dessinent le schéma.
+- **Langues :** `--level` fixe la hauteur de chaque barre, de 1 à 5. La conversation est dans le bloc `data-chat`. Elle est identique dans les trois versions du site, et `data-chat-visitor` désigne les répliques du visiteur.
+- **Police :** elle ne contient ni `ù`, `û`, `œ`, ni les majuscules `È`, `Ê`, `Ô`, `Í`. Ces caractères s'affichent dans une autre police.
+- **Cache :** si `styles.css` ou `script.js` change, augmenter le numéro `?v=` dans `_site_src/portfolio.html`.
+
+### Ajouter une certification
+
+1. Déposer son image PNG dans `assets/certifications/public/previews/`.
+2. Générer sa vignette avec `python -m pip install Pillow`, puis `python build_certificates.py`.
+3. Copier un bloc `certificate-tile` dans `_site_src/portfolio.html` et y changer l'image, la vignette, le titre et l'organisme.
+
+### Régénérer les pages
+
+```bash
+python -m pip install lxml
+python build_site.py
+```
+
+Inclure les fichiers générés dans le même commit que les sources.
 
 L’accueil présente le profil. Chaque rubrique et chaque fiche projet possède sa page dans les trois langues. Les chemins des rubriques sont définis dans `SECTIONS` dans le générateur.
 
-Fichiers principaux :
-
-- `index.html` est l’accueil anglais généré ;
-- `styles.css` contient le design responsive ;
-- `script.js` contient les interactions ;
-- `assets/` contient les logos et images ;
-- `cv-enzo-de-matos.pdf` est servi comme document public.
-
-Pour le lancer localement :
+### Lancer le site localement
 
 ```bash
-python3 -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
 Puis ouvrir :
 
 ```text
 http://127.0.0.1:8000/
+```
+
+Lancer la commande à la racine du dépôt, car les pages utilisent des chemins absolus. Les commandes de ce guide sont écrites pour Windows. Sur macOS ou Linux, remplacer `python` par `python3` si `python` est introuvable.
+
+## Tests
+
+```bash
+python -m pip install -r cache/requirements.txt
+python -m unittest discover -s tests
 ```
 
 ## Deploiement
