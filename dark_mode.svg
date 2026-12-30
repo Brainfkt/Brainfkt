@@ -70,7 +70,7 @@ text, tspan {white-space: pre;}
 <text x="390" y="30" fill="#c9d1d9">
 		<tspan x="390" y="30">brainfkt@github</tspan> -————————————————————————————————————————-—-
 		<tspan x="390" y="49.2" class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> .......................... </tspan><tspan class="value">macOS, VM Linux, Windows 11</tspan>
-		<tspan x="390" y="68.4" class="cc">. </tspan><tspan class="key">Age</tspan>:<tspan class="cc" id="age_data_dots"> ............................ </tspan><tspan class="value" id="age_data">24 ans, 0 mois, 29 jours</tspan>
+		<tspan x="390" y="68.4" class="cc">. </tspan><tspan class="key">Age</tspan>:<tspan class="cc" id="age_data_dots"> ............................ </tspan><tspan class="value" id="age_data">24 ans, 0 mois, 30 jours</tspan>
 		<tspan x="390" y="87.6" class="cc">. </tspan><tspan class="key">Company</tspan>:<tspan class="cc"> .................. </tspan><tspan class="value">Lemon Data, Strasbourg, France</tspan>
 		<tspan x="390" y="106.8" class="cc">. </tspan><tspan class="key">Role</tspan>:<tspan class="cc"> ............................... </tspan><tspan class="value">Data &amp; AI Consultant</tspan>
 		<tspan x="390" y="126" class="cc">. </tspan><tspan class="key">Work</tspan>.<tspan class="key">Style</tspan>:<tspan class="cc"> .............. </tspan><tspan class="value">Open-source, governed, AI-ready</tspan>
