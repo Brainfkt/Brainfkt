@@ -1012,6 +1012,30 @@ function terminalApplyTint(choice, shouldPersist = true) {
   if (shouldPersist) terminalWriteStorage(terminalStorageKeys.tint, nextChoice);
 }
 
+// On small screens, a page opens on its own content: the shared introduction
+// (portrait, about, keywords and links) stays just above, one scroll away.
+function terminalSkipIntroduction() {
+  // The languages page is too short to fill a screen on its own.
+  const section = document.querySelector("#main-content > [data-section-anchor]:not(#languages)");
+  const [navigation] = performance.getEntriesByType("navigation");
+  // Going back or reloading keeps the position restored by the browser.
+  if (!section || window.location.hash || (navigation && navigation.type !== "navigate")) return;
+  if (!window.matchMedia("(max-width: 560px)").matches) return;
+
+  const align = () => {
+    const bar = document.querySelector("[data-command-bar]").getBoundingClientRect();
+    const line = Number.parseFloat(getComputedStyle(document.body).lineHeight);
+    const top = window.scrollY + section.getBoundingClientRect().top - bar.bottom - line;
+    window.scrollTo({ top, behavior: "instant" });
+    return window.scrollY;
+  };
+  const position = align();
+  // The web font can move the content: align again unless the visitor has scrolled.
+  document.fonts?.ready.then(() => {
+    if (Math.abs(window.scrollY - position) < 2) align();
+  });
+}
+
 function terminalMeasureCommandBar() {
   const bar = document.querySelector("[data-command-bar]");
   if (!bar) return;
@@ -1663,33 +1687,40 @@ function terminalSetupStack() {
   around.replaceChildren(...terminalStackAround.map((group) => createGroup("stack-layer", group)));
 
   const tools = Array.from(document.querySelectorAll("[data-stack-tool]"));
-  const select = (selected, shouldFocus = false) => {
+  // Nothing is selected at first, and a second click clears the selection.
+  const update = (active, isSelected) => {
     tools.forEach((tool) => {
-      tool.tabIndex = tool === selected ? 0 : -1;
-      tool.setAttribute("aria-pressed", String(tool === selected));
+      tool.tabIndex = tool === active ? 0 : -1;
+      tool.setAttribute("aria-pressed", String(isSelected && tool === active));
     });
-    if (shouldFocus) selected.focus();
-    const [, name, usage] = catalog[selected.dataset.stackTool];
+    detail.hidden = !isSelected;
+    if (!isSelected) return;
+
+    const [, name, usage] = catalog[active.dataset.stackTool];
     const title = document.createElement("strong");
     title.textContent = name;
     detail.replaceChildren(title, ` ${usage}`);
   };
 
   tools.forEach((tool) => {
-    tool.addEventListener("click", () => select(tool, true));
+    tool.addEventListener("click", () => update(tool, tool.getAttribute("aria-pressed") !== "true"));
     tool.addEventListener("keydown", (event) => {
       const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
       if (!step) return;
       event.preventDefault();
       event.stopPropagation();
-      select(tools[Math.min(Math.max(tools.indexOf(tool) + step, 0), tools.length - 1)], true);
+      const next = tools[Math.min(Math.max(tools.indexOf(tool) + step, 0), tools.length - 1)];
+      update(next, true);
+      next.focus();
     });
   });
-  select(tools.find((tool) => tool.textContent === "Apache Iceberg"));
+  update(tools[0], false);
 }
 
 function terminalSetupChat() {
   const root = document.querySelector("[data-chat]");
+  // The conversation is hidden on small screens.
+  if (window.matchMedia("(max-width: 560px)").matches) return;
   // Without animation, the whole conversation simply stays on screen.
   if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -2228,6 +2259,7 @@ document.addEventListener("DOMContentLoaded", () => {
   terminalSetupProjectPicker();
   terminalSetupProjectRepositoryLoaders();
   terminalSetupKeyboard();
+  terminalSkipIntroduction();
 
   document.documentElement.classList.add("terminal-ready");
 });

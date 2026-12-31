@@ -1515,9 +1515,16 @@ button.timeline-bar:focus-visible .timeline-label {
   text-align: left;
 }
 
-.stack-tool:is(:hover, :focus-visible, [aria-pressed="true"]) {
+.stack-tool:is(:focus-visible, [aria-pressed="true"]) {
   border-color: var(--theme-focused-foreground);
   outline: 0;
+}
+
+/* On touch screens, the hover style would remain after a tap. */
+@media (hover: hover) {
+  .stack-tool:hover {
+    border-color: var(--theme-focused-foreground);
+  }
 }
 
 .stack-tool:focus-visible {
@@ -1974,6 +1981,15 @@ html[data-theme="light"][data-tint="none"] .chat a:is(:hover, :focus, :active) {
 }
 
 @media (max-width: 560px) {
+  /* Tall enough to hide the introduction, even on a short page. */
+  .portfolio-content:has(> [data-section-anchor]:not(#languages)) {
+    min-height: calc(100lvh - var(--command-bar-height) - var(--line));
+  }
+
+  .chat {
+    display: none;
+  }
+
   .language-levels {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1991,9 +2007,30 @@ html[data-theme="light"][data-tint="none"] .chat a:is(:hover, :focus, :active) {
     mask-size: 132px 102px;
   }
 
+  .results {
+    gap: calc(var(--line) * 0.5) 1ch;
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  .result {
+    row-gap: calc(var(--line) * 0.25);
+  }
+
+  .result-value {
+    align-self: stretch;
+    display: grid;
+    grid-row: 1 / span 2;
+    place-content: center;
+  }
+
   .result-chart {
-    grid-column: 1 / -1;
+    grid-column: 2;
     justify-content: flex-start;
+    min-height: 14px;
+  }
+
+  .result-step:first-child {
+    padding-left: 0;
   }
 
   .stack-flow {

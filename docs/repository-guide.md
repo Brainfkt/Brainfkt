@@ -115,7 +115,8 @@ GitHub Pages sert les pages HTML générées à la racine et dans `en/`, `fr/` e
 - **Traductions :** les textes anglais servent de clés. Si l'un d'eux change, mettre aussi à jour sa clé dans les trois fichiers JSON. `en.json` reformule certains textes.
 - **Frise :** chaque élément est placé selon ses champs `start` et `end`. `end: null` signale ce qui est en cours.
 - **Outils :** un outil doit figurer au même rang dans les trois catalogues, puis dans `terminalStackFlow`, `terminalStackCross` ou `terminalStackAround`, qui dessinent le schéma.
-- **Langues :** `--level` fixe la hauteur de chaque barre, de 1 à 5. La conversation est dans le bloc `data-chat`. Elle est identique dans les trois versions du site, et `data-chat-visitor` désigne les répliques du visiteur.
+- **Langues :** `--level` fixe la hauteur de chaque barre, de 1 à 5. La conversation est dans le bloc `data-chat`. Elle est identique dans les trois versions du site, et `data-chat-visitor` désigne les répliques du visiteur. Elle est masquée sur les petits écrans.
+- **Mobile :** sur petit écran, chaque page s'ouvre directement sur son contenu, sauf l'accueil et la page Langues, trop courte. Le portrait, la présentation et les liens restent au-dessus, en remontant.
 - **Police :** elle ne contient ni `ù`, `û`, `œ`, ni les majuscules `È`, `Ê`, `Ô`, `Í`. Ces caractères s'affichent dans une autre police.
 - **Cache :** si `styles.css` ou `script.js` change, augmenter le numéro `?v=` dans `_site_src/portfolio.html`.
 
