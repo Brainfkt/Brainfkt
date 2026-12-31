@@ -120,6 +120,14 @@ GitHub Pages sert les pages HTML générées à la racine et dans `en/`, `fr/` e
 - **Police :** elle ne contient ni `ù`, `û`, `œ`, ni les majuscules `È`, `Ê`, `Ô`, `Í`. Ces caractères s'affichent dans une autre police.
 - **Cache :** si `styles.css` ou `script.js` change, augmenter le numéro `?v=` dans `_site_src/portfolio.html`.
 
+### Ajouter un projet
+
+1. Dessiner une illustration PNG de 20 × 16 pixels, à fond transparent, et la déposer dans `assets/projects/`.
+2. Dans `_site_src/portfolio.html`, copier un lien `project-tile` et un bloc `project-card` dans la famille voulue. L'identifiant du projet doit être le même partout.
+3. Ajouter les traductions dans les fichiers JSON.
+
+Si le titre est long, entourer la partie facultative d'un `project-title-extra` : elle est masquée sur mobile, où un titre sur deux lignes casserait le cadre.
+
 ### Ajouter une certification
 
 1. Déposer son image PNG dans `assets/certifications/public/previews/`.

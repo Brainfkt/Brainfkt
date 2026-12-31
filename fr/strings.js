@@ -1,4 +1,8 @@
 const pageTranslations = {
+  "Image & 3D": "Image & 3D",
+  "Business tools": "Outils métier",
+  "Data & AI": "Data & IA",
+  "Fluent": "Courant",
   "Vocab.": "Vocab.",
   "Listen": "Écoute",
   "Read": "Lect.",
@@ -266,8 +270,6 @@ const pageTranslations = {
   "CV and contact actions": "Actions CV et contact",
   "External profiles": "Profils externes",
   "Portfolio commands": "Commandes du portfolio",
-  "Select project": "Sélectionner un projet",
-  "Project selection": "Sélection de projet",
   "Appearance selection": "Sélection de l’apparence",
   "Tint selection": "Sélection de la teinte",
   "Portfolio navigation": "Navigation du portfolio",

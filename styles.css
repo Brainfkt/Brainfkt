@@ -1546,43 +1546,76 @@ button.timeline-bar:focus-visible .timeline-label {
   padding: 0 1ch;
 }
 
-.projects-combobox > .terminal-card-body {
-  overflow: visible;
-}
-
-.project-picker {
-  position: relative;
-  display: inline-block;
-  margin-bottom: 0;
-  max-width: 100%;
-}
-
-.project-picker-trigger {
-  justify-content: flex-start;
-  max-width: 100%;
-  width: auto;
-}
-
-.project-picker-trigger .action-label {
-  flex: 0 0 auto;
-}
-
-.project-picker-menu {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  max-height: 50vh;
-  width: min(46ch, calc(100vw - 4ch));
-}
-
-.project-combobox-item {
+.project-card {
   --project-double-border-width: 6px;
 
   display: block;
 }
 
-.project-combobox-item + .project-combobox-item {
+.project-card[hidden] {
+  display: none;
+}
+
+.project-tiles + .project-card,
+.project-card + .project-card {
+  margin-top: calc(var(--line) * 1.5);
+}
+
+.project-wall {
+  display: grid;
+  gap: var(--line);
+  overflow-anchor: none;
+}
+
+.project-family {
+  min-width: 0;
+}
+
+.project-family > h3 {
+  color: var(--ansi-245-gray-54);
+  text-transform: uppercase;
+}
+
+.project-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--line) * 0.5) 3ch;
   margin-top: calc(var(--line) * 0.5);
+}
+
+.project-tile,
+.project-tile:is(:hover, :focus, :active) {
+  align-items: center;
+  background: none;
+  color: var(--theme-text);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 12ch;
+  text-decoration: none;
+}
+
+.project-tile:focus-visible {
+  text-decoration: underline;
+}
+
+.project-icon {
+  background: var(--theme-text);
+  height: 32px;
+  image-rendering: pixelated;
+  mask: var(--project-icon) center / 40px 32px no-repeat;
+  width: 40px;
+}
+
+.project-tile[aria-expanded="true"] .project-icon {
+  background: var(--theme-focused-foreground);
+}
+
+/* On touch screens, the hover style would remain after a tap. */
+@media (hover: hover) {
+  .project-tile:hover .project-icon {
+    background: var(--theme-focused-foreground);
+  }
 }
 
 .project-double-header {
@@ -1644,7 +1677,7 @@ button.timeline-bar:focus-visible .timeline-label {
   margin-bottom: 0;
 }
 
-.project-combobox-actions {
+.project-actions {
   align-items: flex-start;
   display: flex;
   gap: 1ch;
@@ -1828,9 +1861,57 @@ html[data-theme="light"][data-tint="none"] .chat a:is(:hover, :focus, :active) {
   width: max-content;
 }
 
+/* Registered so that the number of lit steps can be animated. */
+@property --shown {
+  inherits: true;
+  initial-value: 0;
+  syntax: "<number>";
+}
+
 .equalizer li {
+  --shown: var(--level);
   min-width: 0;
   padding: 0;
+}
+
+.equalizer li:nth-child(1) { --column: 0; }
+.equalizer li:nth-child(2) { --column: 1; }
+.equalizer li:nth-child(3) { --column: 2; }
+.equalizer li:nth-child(4) { --column: 3; }
+.equalizer li:nth-child(5) { --column: 4; }
+
+/* Each gauge rises to the top, then settles on its level. */
+@media (prefers-reduced-motion: no-preference) {
+  .equalizer li {
+    animation: gauge-fill 1100ms calc(var(--gauge-start, 200ms) + var(--column) * 80ms) backwards;
+  }
+
+  /* The second language starts once the first one is full. */
+  .language-levels > :nth-child(2) {
+    --gauge-start: 1100ms;
+  }
+}
+
+@keyframes gauge-fill {
+  0% {
+    --shown: 0;
+    animation-timing-function: steps(5);
+  }
+
+  50% {
+    --shown: 5;
+    animation-timing-function: step-end;
+  }
+
+  76% {
+    --shown: max(var(--level), 4);
+    animation-timing-function: step-end;
+  }
+
+  88% {
+    --shown: max(var(--level), 3);
+    animation-timing-function: step-end;
+  }
 }
 
 .equalizer li::before {
@@ -1838,7 +1919,7 @@ html[data-theme="light"][data-tint="none"] .chat a:is(:hover, :focus, :active) {
 }
 
 .equalizer-bar {
-  background: linear-gradient(to top, var(--theme-focused-foreground) calc(var(--level) * 10px), var(--theme-border) 0);
+  background: linear-gradient(to top, var(--theme-focused-foreground) calc(var(--shown) * 10px), var(--theme-border) 0);
   display: block;
   height: 48px;
   mask: repeating-linear-gradient(to top, black 0 8px, transparent 8px 10px);
@@ -1981,6 +2062,16 @@ html[data-theme="light"][data-tint="none"] .chat a:is(:hover, :focus, :active) {
 }
 
 @media (max-width: 560px) {
+  .project-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* A title on two lines would break the corners of the frame. */
+  .project-title-extra {
+    display: none;
+  }
+
   /* Tall enough to hide the introduction, even on a short page. */
   .portfolio-content:has(> [data-section-anchor]:not(#languages)) {
     min-height: calc(100lvh - var(--command-bar-height) - var(--line));
@@ -1992,6 +2083,8 @@ html[data-theme="light"][data-tint="none"] .chat a:is(:hover, :focus, :active) {
 
   .language-levels {
     grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
   }
 
   .certificate-wall {
@@ -2090,7 +2183,7 @@ html[data-theme="light"][data-tint="none"] .chat a:is(:hover, :focus, :active) {
     padding: var(--line) 1ch;
   }
 
-  .project-combobox-actions {
+  .project-actions {
     grid-template-columns: minmax(0, 1fr) 10ch;
   }
 

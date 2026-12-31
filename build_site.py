@@ -53,27 +53,23 @@ def menu_link(element, href, checked):
 
 
 def prepare_projects(projects, lang, project):
-    cards = projects.xpath(".//article[@data-project-item]")
-    selected = project or cards[0].get("data-project-item")
-    for card in cards:
-        if card.get("data-project-item") == selected:
-            card.attrib.pop("hidden", None)
-            current = card
-        else:
-            card.getparent().remove(card)
-
-    if project:
-        current.find(".//h3").tag = "h1"
+    """Link the tiles to their pages and open the card of the requested project."""
     for link in projects.xpath(".//*[@data-project-choice]"):
         slug = link.get("data-project-choice")
-        menu_link(link, route(lang, "projects", slug), slug == selected)
+        link.set("href", route(lang, "projects", slug))
+        link.set("aria-expanded", str(slug == project).lower())
+    if not project:
+        return None
+    current = projects.xpath(f".//article[@data-project-item='{project}']")[0]
+    current.attrib.pop("hidden")
+    current.find(".//h3").tag = "h1"
     return current
 
 
 def add_fallback_navigation(page, main):
     fallback = etree.Element("noscript")
     main.insert(0, fallback)
-    for menu in page.xpath("//*[@data-command-menu='navigation' or @data-command-menu='language' or @data-command-menu='links' or @data-project-picker-menu]"):
+    for menu in page.xpath("//*[@data-command-menu='navigation' or @data-command-menu='language' or @data-command-menu='links']"):
         nav = etree.SubElement(fallback, "nav", {"aria-label": menu.get("aria-label")})
         for item in menu.findall("a"):
             link = etree.SubElement(nav, "a", href=item.get("href"))

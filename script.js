@@ -1022,10 +1022,14 @@ function terminalSkipIntroduction() {
   if (!section || window.location.hash || (navigation && navigation.type !== "navigate")) return;
   if (!window.matchMedia("(max-width: 560px)").matches) return;
 
+  // The page of a project starts at the family of its opened card.
+  const family = section.querySelector("[data-project-item]:not([hidden])")?.closest(".project-family");
+  const target = family?.previousElementSibling ? family : section;
+
   const align = () => {
     const bar = document.querySelector("[data-command-bar]").getBoundingClientRect();
     const line = Number.parseFloat(getComputedStyle(document.body).lineHeight);
-    const top = window.scrollY + section.getBoundingClientRect().top - bar.bottom - line;
+    const top = window.scrollY + target.getBoundingClientRect().top - bar.bottom - line;
     window.scrollTo({ top, behavior: "instant" });
     return window.scrollY;
   };
@@ -1915,7 +1919,7 @@ function terminalSetupProjectRepositoryLoaders() {
   const links = Array.from(document.querySelectorAll("a.project-repo-button-public"));
 
   links.forEach((link) => {
-    const actions = link.closest(".project-combobox-actions");
+    const actions = link.closest(".project-actions");
     if (!actions) return;
 
     const progress = document.createElement("div");
@@ -1964,6 +1968,11 @@ function terminalSetupProjectRepositoryLoaders() {
       };
 
       const openRepository = () => {
+        // The visitor has closed the card in the meantime.
+        if (link.closest("[hidden]")) {
+          resetRepositoryLoader();
+          return;
+        }
         window.location.assign(destination);
       };
 
@@ -2052,88 +2061,41 @@ function terminalSetupProjectRepositoryLoaders() {
   });
 }
 
-function terminalUpdateProjectPickerLabel() {
-  const trigger = document.querySelector("[data-project-picker-trigger]");
-  const menu = document.querySelector("[data-project-picker-menu]");
-  if (!trigger || !menu) return;
+function terminalSetupProjects() {
+  const tiles = Array.from(document.querySelectorAll("[data-project-choice]"));
+  if (!tiles.length) return;
 
-  const selectLabel = getTranslatedValue("Select project");
-  const selectedChoice = menu.querySelector('[data-project-choice][aria-checked="true"]');
-  const selectedProject = selectedChoice?.querySelector(":scope > span:not(.menu-icon)")?.textContent.trim();
-  trigger.setAttribute("aria-label", selectedProject ? `${selectLabel}: ${selectedProject}` : selectLabel);
-  menu.setAttribute("aria-label", getTranslatedValue("Project selection"));
-}
+  const listPath = new URL("..", tiles[0].href).pathname;
+  const pageName = Array.from(document.querySelectorAll('[data-navigation-target="projects"] span')).at(-1).textContent;
 
-function terminalSetProjectPickerOpen(isOpen, restoreFocus = false) {
-  const trigger = document.querySelector("[data-project-picker-trigger]");
-  const menu = document.querySelector("[data-project-picker-menu]");
-  if (!trigger || !menu) return;
+  // The page keeps its real address, so that an opened project can be shared.
+  const updateAddress = (tile, card) => {
+    const name = tile ? card.querySelector("h1, h3").textContent.trim() : pageName;
+    document.title = `${name} — Enzo de Matos`;
+    window.history.replaceState(null, "", tile ? tile.pathname : listPath);
+    document.querySelectorAll("[data-language-choice]").forEach((link) => {
+      const [, language, section] = link.pathname.split("/");
+      link.pathname = `/${language}/${section}/${tile ? `${tile.dataset.projectChoice}/` : ""}`;
+    });
+  };
 
-  trigger.setAttribute("aria-expanded", String(isOpen));
-  menu.hidden = !isOpen;
-
-  if (isOpen) {
-    const selected = menu.querySelector('[aria-checked="true"]');
-    window.requestAnimationFrame(() => selected?.focus({ preventScroll: true }));
-  } else if (restoreFocus) {
-    trigger.focus();
-  }
-}
-
-function terminalSetupProjectPicker() {
-  const picker = document.querySelector("[data-project-picker]");
-  const trigger = document.querySelector("[data-project-picker-trigger]");
-  const menu = document.querySelector("[data-project-picker-menu]");
-  const choices = Array.from(document.querySelectorAll("[data-project-choice]"));
-  if (!picker || !trigger || !menu || !choices.length) return;
-
-  terminalUpdateProjectPickerLabel();
-  terminalSetProjectPickerOpen(false);
-
-  trigger.addEventListener("click", (event) => {
-    event.stopPropagation();
-    terminalSetProjectPickerOpen(trigger.getAttribute("aria-expanded") !== "true");
-  });
-
-  trigger.addEventListener("keydown", (event) => {
-    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-    event.preventDefault();
-    terminalSetProjectPickerOpen(true);
-  });
-
-  menu.addEventListener("click", (event) => event.stopPropagation());
-  menu.addEventListener("keydown", (event) => {
-    const currentIndex = choices.indexOf(document.activeElement);
-    let nextIndex = currentIndex;
-
-    if (event.key === "ArrowDown") {
-      nextIndex = (Math.max(currentIndex, -1) + 1) % choices.length;
-    } else if (event.key === "ArrowUp") {
-      nextIndex = currentIndex <= 0 ? choices.length - 1 : currentIndex - 1;
-    } else if (event.key === "Home") {
-      nextIndex = 0;
-    } else if (event.key === "End") {
-      nextIndex = choices.length - 1;
-    } else if (event.key === "Escape") {
+  tiles.forEach((tile) => {
+    tile.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      event.stopPropagation();
-      terminalSetProjectPickerOpen(false, true);
-      return;
-    } else {
-      return;
-    }
 
-    event.preventDefault();
-    event.stopPropagation();
-    choices[nextIndex].focus();
+      const isOpening = tile.getAttribute("aria-expanded") !== "true";
+      const position = tile.getBoundingClientRect().top;
+      tiles.forEach((item) => {
+        const isOpen = isOpening && item === tile;
+        item.setAttribute("aria-expanded", String(isOpen));
+        document.getElementById(item.getAttribute("aria-controls")).hidden = !isOpen;
+      });
+      // Closing a card above must not move the tile away from the pointer.
+      window.scrollBy({ top: tile.getBoundingClientRect().top - position, behavior: "instant" });
+      updateAddress(isOpening ? tile : null, document.getElementById(tile.getAttribute("aria-controls")));
+    });
   });
-
-  document.addEventListener("click", (event) => {
-    const target = event.target instanceof Node ? event.target : null;
-    if (target && picker.contains(target)) return;
-    terminalSetProjectPickerOpen(false);
-  });
-
 }
 
 function terminalSetupCommands() {
@@ -2256,7 +2218,7 @@ document.addEventListener("DOMContentLoaded", () => {
   terminalSetupStack();
   terminalSetupCertificatePreviews();
   terminalSetupChat();
-  terminalSetupProjectPicker();
+  terminalSetupProjects();
   terminalSetupProjectRepositoryLoaders();
   terminalSetupKeyboard();
   terminalSkipIntroduction();
