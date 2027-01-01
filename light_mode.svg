@@ -70,7 +70,7 @@ text, tspan {white-space: pre;}
 <text x="390" y="30" fill="#24292f">
 		<tspan x="390" y="30.0">brainfkt@github</tspan> -————————————————————————————————————————-—-
 		<tspan x="390" y="48.5" class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> .......................... </tspan><tspan class="value">macOS, VM Linux, Windows 11</tspan>
-		<tspan x="390" y="66.9" class="cc">. </tspan><tspan class="key">Age</tspan>:<tspan class="cc" id="age_data_dots"> ............................. </tspan><tspan class="value" id="age_data">24 ans, 1 mois, 0 jours</tspan>
+		<tspan x="390" y="66.9" class="cc">. </tspan><tspan class="key">Age</tspan>:<tspan class="cc" id="age_data_dots"> .............................. </tspan><tspan class="value" id="age_data">24 ans, 1 mois, 1 jour</tspan>
 		<tspan x="390" y="85.4" class="cc">. </tspan><tspan class="key">Company</tspan>:<tspan class="cc"> .................. </tspan><tspan class="value">Lemon Data, Strasbourg, France</tspan>
 		<tspan x="390" y="103.8" class="cc">. </tspan><tspan class="key">Role</tspan>:<tspan class="cc"> ............................... </tspan><tspan class="value">Data &amp; BI Consultant</tspan>
 		<tspan x="390" y="122.3" class="cc">. </tspan><tspan class="key">Industries</tspan>:<tspan class="cc"> ....... </tspan><tspan class="value">Banking, CRM, Marketing, Manufacturing</tspan>
